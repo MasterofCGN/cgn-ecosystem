@@ -1,0 +1,69 @@
+{
+  "name": "CGN Job Loop Starter",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cgn-job",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "cgn-trigger",
+      "name": "Receive queued job",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "cgn-job"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CGN_WORKER_WEBHOOK_URL }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-CGN-Signature",
+              "value": "={{ $env.CGN_WORKER_SIGNATURE }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "dispatch-worker",
+      "name": "Dispatch to worker",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300],
+      "notes": "Worker processes asynchronously and sends a signed callback to AI Center."
+    }
+  ],
+  "connections": {
+    "Receive queued job": {
+      "main": [
+        [
+          {
+            "node": "Dispatch to worker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "cgn-job-loop-starter-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

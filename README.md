@@ -1,2 +1,40 @@
-# cgn-ecosystem
-CGN automation, AI media generation, affiliate publishing, and asset management platform
+# CGN Ecosystem
+
+Monorepo starter for CGN automation, asynchronous AI media jobs, affiliate
+publishing, and versioned asset management.
+
+## Requirements
+
+- Node.js 20+
+- npm 10+
+- A Supabase project for database-backed API operation
+
+## Local setup
+
+1. Copy `.env.example` to `.env` and set server-side secrets. Never put the
+   Supabase service role key or provider credentials in Base44/client code.
+2. Install and validate: `npm ci`, `npm run build`, `npm run typecheck`, `npm test`.
+3. Apply `db/supabase/migrations/0001_init_cgn_core.sql`, then
+   `db/supabase/seed.sql` using the Supabase SQL editor or CLI.
+4. Start the API: `npm run dev:api`.
+5. Start the optional local n8n stack: `docker compose up --build`.
+
+The API uses Supabase JWT verification on Base44 routes. Set
+`CGN_API_BEARER_TOKEN` only for controlled local development or trusted
+service-to-service usage. All inbound worker callbacks must carry an
+`X-CGN-Signature` HMAC-SHA256 signature of the exact raw JSON body.
+
+## Async job flow
+
+Submit `POST /api/v1/jobs` with a stable idempotency key in the form
+`project_slug:entity_id:platform:slot`. The API returns HTTP 202, persists the
+job, and dispatches it to n8n. Workers should report success or failure to
+`POST /api/v1/webhooks/job-callback`; `GET /api/v1/jobs/{id}` provides polling.
+
+## Status
+
+The API gateway, shared validation schemas, Supabase schema/seed, worker
+callback runtime/templates, artifact registry, OpenAPI contract, and n8n
+starter are scaffolds intended for extension. Configure real integrations and
+deploy secrets through a secret manager before production use. Desktop/mobile
+packaging scripts intentionally fail until their respective apps are added.
