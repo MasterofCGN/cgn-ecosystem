@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111d" />
+    <meta
+      name="description"
+      content="CGN Ecosystem - ศูนย์ควบคุมระบบ AI, workflow และคลัง artifacts"
+    />
+    <title>CGN AI Center — Command Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Kanit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/control-panel.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="CGN AI Center home" data-page="overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M8 20 12 7l12 9L36 7l4 13v13l-16 9L8 33V20Z" />
+              <path d="M17 25h.1M31 25h.1M18 33c3 3 9 3 12 0" />
+              <path d="M3 25h7m28 0h7M24 2v10" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>CGN <span>AI CENTER</span></strong>
+            <small>COMMAND DECK <i>v0.1</i></small>
+          </span>
+        </a>
+
+        <div class="workspace-chip"><span class="pulse-dot"></span> ECOSYSTEM ONLINE</div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-page="overview">
+            <span class="nav-icon">⌂</span><span>ภาพรวมระบบ</span><kbd>01</kbd>
+          </button>
+          <button class="nav-item" data-page="projects">
+            <span class="nav-icon">⌘</span><span>โปรเจกต์</span><kbd>02</kbd>
+          </button>
+          <button class="nav-item" data-page="jobs">
+            <span class="nav-icon">⇄</span><span>งานประมวลผล</span><kbd>03</kbd>
+          </button>
+          <button class="nav-item" data-page="artifacts">
+            <span class="nav-icon">◈</span><span>Artifact Vault</span><kbd>04</kbd>
+          </button>
+        </nav>
+
+        <div class="nav-label systems-label">SYSTEM MODULES</div>
+        <div id="sidebar-modules" class="module-nav"></div>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-bottom">
+          <div class="connection-card">
+            <div class="connection-card-top">
+              <span class="tiny-orbit">◎</span>
+              <span><strong>API GATEWAY</strong><small id="gateway-status">กำลังตรวจสอบ</small></span>
+              <i id="gateway-indicator" class="status-light loading"></i>
+            </div>
+            <button id="connect-button" class="connect-link">ตั้งค่า Access Token <span>↗</span></button>
+          </div>
+          <button class="nav-item help-link" data-page="guide">
+            <span class="nav-icon">?</span><span>คู่มืออัปโหลดไฟล์</span>
+          </button>
+          <div class="account-row">
+            <div class="avatar">CG</div>
+            <span><strong>CGN Operator</strong><small>CONTROL ACCESS</small></span>
+            <button id="settings-button" class="icon-button" aria-label="ตั้งค่า">⚙</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb"><span>CGN ECOSYSTEM</span><b>/</b><strong id="breadcrumb-current">ภาพรวมระบบ</strong></div>
+          <div class="topbar-actions">
+            <div class="live-clock"><span class="pulse-dot"></span><span id="local-time">--:--:--</span><small>LOCAL</small></div>
+            <button id="refresh-button" class="icon-button refresh-button" aria-label="รีเฟรชข้อมูล">⟳</button>
+            <button id="header-connect" class="user-chip"><span class="avatar small">CG</span><span id="auth-label">เชื่อมต่อ API</span><span class="chevron">⌄</span></button>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="page-section active" id="page-overview">
+            <div class="hero-row">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> CENTRAL AI COMMAND CENTER</div>
+                <h1>สวัสดี, <span class="gradient-text">Operator</span></h1>
+                <p class="hero-subtitle">ภาพรวมระบบอัตโนมัติและ AI ของ CGN Ecosystem</p>
+              </div>
+              <button class="primary-button" id="new-job-button"><span>＋</span> สร้างงานใหม่</button>
+            </div>
+
+            <div class="status-banner">
+              <div class="banner-icon">✳</div>
+              <div class="banner-copy">
+                <strong id="banner-title">กำลังเชื่อมต่อ CGN AI Center</strong>
+                <span id="banner-text">ระบบจะแสดงสถานะจริงเมื่อ API และ Supabase พร้อมใช้งาน</span>
+              </div>
+              <div class="banner-pulse"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <button class="text-button" id="banner-connect">ตั้งค่าการเชื่อมต่อ <span>→</span></button>
+            </div>
+
+            <div class="section-heading">
+              <div><span class="section-kicker">SYSTEM TELEMETRY</span><h2>สถานะระบบ</h2></div>
+              <span class="data-caption"><i class="status-light loading" id="telemetry-light"></i> LIVE STATUS</span>
+            </div>
+            <div class="metrics-grid">
+              <article class="metric-card cyan">
+                <div class="metric-top"><span>CORE GATEWAY</span><span class="metric-icon">⌘</span></div>
+                <div class="metric-value" id="metric-health">—<small> / 2</small></div>
+                <div class="metric-foot"><span>API + DATABASE</span><span id="metric-health-note">Awaiting connection</span></div>
+                <div class="sparkline cyan-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="metric-card magenta">
+                <div class="metric-top"><span>REGISTERED MODULES</span><span class="metric-icon">⌬</span></div>
+                <div class="metric-value" id="metric-projects">—<small> modules</small></div>
+                <div class="metric-foot"><span>PROJECT REGISTRY</span><span id="metric-project-note">Connect to load</span></div>
+                <div class="sparkline magenta-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="metric-card gold">
+                <div class="metric-top"><span>ACTIVE JOBS</span><span class="metric-icon">⇄</span></div>
+                <div class="metric-value" id="metric-jobs">—<small> running</small></div>
+                <div class="metric-foot"><span>ASYNC QUEUE</span><span id="metric-jobs-note">Awaiting connection</span></div>
+                <div class="sparkline gold-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="metric-card blue">
+                <div class="metric-top"><span>ARTIFACT VAULT</span><span class="metric-icon">◈</span></div>
+                <div class="metric-value" id="metric-artifacts">READY<small> to sync</small></div>
+                <div class="metric-foot"><span>VERSIONED ASSETS</span><span>SHA-256 INDEX</span></div>
+                <div class="sparkline blue-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+            </div>
+
+            <div class="dashboard-columns">
+              <section class="panel module-panel">
+                <div class="panel-heading">
+                  <div><span class="section-kicker">CONNECTED WORKFLOWS</span><h2>โมดูลในระบบ</h2></div>
+                  <button class="text-button" data-go="projects">ดูทั้งหมด <span>→</span></button>
+                </div>
+                <div id="overview-modules" class="overview-modules">
+                  <div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div>
+                </div>
+              </section>
+              <section class="panel command-panel">
+                <div class="panel-heading">
+                  <div><span class="section-kicker">EVENT STREAM</span><h2>กิจกรรมล่าสุด</h2></div>
+                  <span class="stream-live"><i class="status-light good"></i> LIVE</span>
+                </div>
+                <div id="activity-stream" class="activity-stream">
+                  <div class="activity-item"><span class="activity-dot cyan-dot"></span><div><strong>CGN Command Deck พร้อมทำงาน</strong><small>รอการเชื่อมต่อ API</small></div><time>NOW</time></div>
+                  <div class="activity-item"><span class="activity-dot gold-dot"></span><div><strong>ออกแบบ workspace สำเร็จ</strong><small>เพิ่มแดชบอร์ดและคู่มือเชื่อมระบบ</small></div><time>READY</time></div>
+                  <div class="activity-item"><span class="activity-dot magenta-dot"></span><div><strong>Secrets boundary เปิดใช้งาน</strong><small>ไม่เก็บ service-role key ใน browser</small></div><time>SAFE</time></div>
+                </div>
+                <div class="activity-footer"><span>WORKER → API → ARTIFACT HUB</span><span class="flow-arrows">● ━━━ ◉ ━━━ ◈</span></div>
+              </section>
+            </div>
+
+            <section class="panel job-preview-panel">
+              <div class="panel-heading">
+                <div><span class="section-kicker">ASYNC EXECUTION</span><h2>งานล่าสุด</h2></div>
+                <button class="text-button" data-go="jobs">เปิด Job Monitor <span>→</span></button>
+              </div>
+              <div id="overview-jobs" class="job-preview">
+                <div class="empty-state compact"><span class="empty-glyph">⇄</span><span>เชื่อมต่อ API เพื่อดูประวัติงาน</span></div>
+              </div>
+            </section>
+            <footer class="page-footer"><span>CGN ECOSYSTEM <b>·</b> OPERATOR CONSOLE</span><span>SECURE BY DESIGN <i>✳</i></span></footer>
+          </section>
+
+          <section class="page-section" id="page-projects">
+            <div class="page-title-row">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> ECOSYSTEM REGISTRY</div><h1>โปรเจกต์ <span class="gradient-text">ทั้งหมด</span></h1><p class="hero-subtitle">โมดูลและ worker ที่ลงทะเบียนใน CGN Ecosystem</p></div>
+              <button class="secondary-button" id="reload-projects">⟳ รีเฟรช</button>
+            </div>
+            <div class="filter-row"><span class="data-caption">PROJECT REGISTRY <b id="project-count">0 MODULES</b></span><span class="data-caption">STATUS: <i class="status-light good"></i> TRACKING</span></div>
+            <div id="projects-grid" class="projects-grid"><div class="empty-state"><span class="empty-glyph">⌬</span><strong>ยังไม่มีข้อมูลโปรเจกต์</strong><span>เชื่อมต่อ API และ seed ฐานข้อมูลเพื่อโหลด registry</span></div></div>
+          </section>
+
+          <section class="page-section" id="page-jobs">
+            <div class="page-title-row">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> ASYNC EXECUTION MONITOR</div><h1>Job <span class="gradient-text">Control</span></h1><p class="hero-subtitle">ติดตามงานสร้างสื่อและ workflow แบบ asynchronous</p></div>
+              <button class="primary-button" id="jobs-new-button"><span>＋</span> ส่งงานเข้า Queue</button>
+            </div>
+            <div class="filter-row">
+              <div class="filter-tabs" id="job-filters">
+                <button class="filter-tab active" data-status="">ทั้งหมด</button>
+                <button class="filter-tab" data-status="queued">Queued</button>
+                <button class="filter-tab" data-status="running">Running</button>
+                <button class="filter-tab" data-status="succeeded">สำเร็จ</button>
+                <button class="filter-tab" data-status="failed">ล้มเหลว</button>
+              </div>
+              <span class="data-caption" id="jobs-updated">รอเชื่อมต่อ</span>
+            </div>
+            <div class="panel table-panel"><div id="jobs-table" class="table-wrap"><div class="empty-state"><span class="empty-glyph">⇄</span><strong>Job Monitor</strong><span>เชื่อมต่อ API เพื่อโหลดงานล่าสุด</span></div></div></div>
+          </section>
+
+          <section class="page-section" id="page-artifacts">
+            <div class="page-title-row">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> VERSIONED ASSET INDEX</div><h1>Artifact <span class="gradient-text">Vault</span></h1><p class="hero-subtitle">ค้นหาและลงทะเบียน asset พร้อม version, checksum และ metadata</p></div>
+              <button class="secondary-button" id="artifact-search-button">⌕ ค้นหา</button>
+            </div>
+            <div class="artifact-toolbar panel">
+              <label class="search-field"><span>⌕</span><input id="artifact-key" type="search" placeholder="ค้นหาด้วย artifact key เช่น feline/baemoo/sheet" /></label>
+              <label class="search-field metadata-search"><span>{ }</span><input id="artifact-metadata" type="text" placeholder='metadata JSON เช่น {"tags":["character"]}' /></label>
+              <button class="primary-button" id="artifact-search-submit">ค้นหา Assets</button>
+            </div>
+            <div class="artifact-note"><span class="note-icon">◈</span><span>ไฟล์จริงเก็บใน Supabase Storage หรือ Google Drive; Artifact Vault เก็บ URL, SHA-256, metadata และประวัติ version</span></div>
+            <div class="panel table-panel"><div id="artifacts-table" class="table-wrap"><div class="empty-state"><span class="empty-glyph">◈</span><strong>คลัง Artifact พร้อมค้นหา</strong><span>ค้นหาด้วย key หรือ metadata เมื่อเชื่อมต่อ API แล้ว</span></div></div></div>
+          </section>
+
+          <section class="page-section" id="page-guide">
+            <div class="page-title-row">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> DEPLOYMENT PLAYBOOK</div><h1>คู่มือ <span class="gradient-text">อัปโหลดระบบ</span></h1><p class="hero-subtitle">ขั้นตอนนำโค้ด, schema, workflow และไฟล์งานเข้าแต่ละบริการ</p></div>
+            </div>
+            <div class="guide-grid">
+              <article class="guide-card"><div class="guide-number">01</div><span class="guide-icon cyan-text">⌘</span><h3>GitHub — source of truth</h3><p>อัปโหลดโค้ดทั้งหมดเข้า repository พร้อมตั้งค่า Actions secrets</p><a href="/docs/UPLOAD_GUIDE_TH.md" target="_blank" rel="noreferrer">เปิดคู่มือฉบับเต็ม ↗</a></article>
+              <article class="guide-card"><div class="guide-number">02</div><span class="guide-icon gold-text">▤</span><h3>Supabase — database & files</h3><p>รัน migration/seed ใน SQL Editor แล้วอัปโหลด asset เข้า Storage bucket</p><a href="/docs/UPLOAD_GUIDE_TH.md" target="_blank" rel="noreferrer">ดูขั้นตอน Supabase ↗</a></article>
+              <article class="guide-card"><div class="guide-number">03</div><span class="guide-icon magenta-text">⇄</span><h3>n8n — workflow automation</h3><p>นำเข้า JSON starter แล้วตั้งค่า credentials และ worker webhook</p><a href="/docs/UPLOAD_GUIDE_TH.md" target="_blank" rel="noreferrer">ดูขั้นตอน n8n ↗</a></article>
+              <article class="guide-card"><div class="guide-number">04</div><span class="guide-icon blue-text">▱</span><h3>Base44 — operator UI</h3><p>ผูก OpenAPI contract เพื่อให้ Base44 เรียก API โดยใช้ JWT</p><a href="/docs/UPLOAD_GUIDE_TH.md" target="_blank" rel="noreferrer">ดูขั้นตอน Base44 ↗</a></article>
+              <article class="guide-card"><div class="guide-number">05</div><span class="guide-icon cyan-text">▧</span><h3>Drive & Sheets — file bridge</h3><p>เก็บไฟล์งานและ operational sheets แล้วเชื่อมผ่าน Google credentials ใน n8n</p><a href="/docs/UPLOAD_GUIDE_TH.md" target="_blank" rel="noreferrer">ดูขั้นตอน Google ↗</a></article>
+              <article class="guide-card"><div class="guide-number">06</div><span class="guide-icon gold-text">⌬</span><h3>Workers — job processors</h3><p>worker templates อยู่ใน repo; ต้องตั้ง runner/hosting ก่อนประมวลผลจริง</p><a href="/docs/UPLOAD_GUIDE_TH.md" target="_blank" rel="noreferrer">ดูขั้นตอน Workers ↗</a></article>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="connect-modal" hidden>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="connect-title">
+        <button class="modal-close" data-close-modal aria-label="ปิด">×</button>
+        <div class="eyebrow"><span class="eyebrow-line"></span> SECURE CONNECTION</div>
+        <h2 id="connect-title">เชื่อมต่อ <span class="gradient-text">CGN API</span></h2>
+        <p>ใช้ Supabase access token สำหรับผู้ใช้ที่ผ่านการยืนยันตัวตน ระบบเก็บ token ไว้เฉพาะ session ของเบราว์เซอร์นี้</p>
+        <label class="form-label" for="api-token">Bearer access token</label>
+        <input id="api-token" class="form-input" type="password" autocomplete="off" placeholder="วาง user access token (ห้ามใช้ service-role key)" />
+        <div class="modal-actions"><button class="secondary-button" id="disconnect-button">ล้าง Token</button><button class="primary-button" id="save-token-button">เชื่อมต่อ API</button></div>
+        <small class="security-note">✳ อย่าวาง SUPABASE_SERVICE_ROLE_KEY, provider key หรือ password ในหน้านี้</small>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="job-modal" hidden>
+      <section class="modal-card job-modal-card" role="dialog" aria-modal="true" aria-labelledby="job-modal-title">
+        <button class="modal-close" data-close-modal aria-label="ปิด">×</button>
+        <div class="eyebrow"><span class="eyebrow-line"></span> ASYNC JOB DISPATCH</div>
+        <h2 id="job-modal-title">สร้าง <span class="gradient-text">งานใหม่</span></h2>
+        <p>งานจะถูกบันทึกใน queue และส่งต่อไปยัง n8n โดยใช้ idempotency key ป้องกันงานซ้ำ</p>
+        <form id="job-form">
+          <label class="form-label" for="job-project">โปรเจกต์</label><select class="form-input" id="job-project" required><option value="">เลือกโปรเจกต์</option></select>
+          <label class="form-label" for="job-type">ประเภทงาน</label><input class="form-input" id="job-type" required placeholder="เช่น render_vertical_video" />
+          <label class="form-label" for="job-entity">Entity ID / รหัสงาน</label><input class="form-input" id="job-entity" required placeholder="เช่น episode-01" />
+          <div class="form-two"><div><label class="form-label" for="job-platform">แพลตฟอร์ม</label><select class="form-input" id="job-platform"><option value="internal">Internal</option><option>tiktok</option><option>reels</option><option>shorts</option><option>facebook</option><option>line</option></select></div><div><label class="form-label" for="job-slot">Slot</label><input class="form-input" id="job-slot" required placeholder="เช่น 2026-12-23" /></div></div>
+          <label class="form-label" for="job-payload">Payload (JSON)</label><textarea class="form-input code-input" id="job-payload" rows="4">{}</textarea>
+          <div class="modal-actions"><span class="security-note">ตอบกลับทันทีด้วย HTTP 202</span><button class="primary-button" type="submit">ส่งเข้า Queue →</button></div>
+          <div class="form-message" id="job-form-message" role="status"></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <script src="/assets/control-panel.js" defer></script>
+  </body>
+</html>

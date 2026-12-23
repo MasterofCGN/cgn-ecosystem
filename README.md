@@ -18,6 +18,9 @@ publishing, and versioned asset management.
    `db/supabase/seed.sql` using the Supabase SQL editor or CLI.
 4. Start the API: `npm run dev:api`.
 5. Start the optional local n8n stack: `docker compose up --build`.
+6. Open `http://localhost:3000` for the CGN Command Deck. Add a Supabase user
+   access token from the connection control; the browser keeps it only in
+   session storage.
 
 The API uses Supabase JWT verification on Base44 routes. Set
 `CGN_API_BEARER_TOKEN` only for controlled local development or trusted
@@ -33,8 +36,14 @@ job, and dispatches it to n8n. Workers should report success or failure to
 
 ## Status
 
-The API gateway, shared validation schemas, Supabase schema/seed, worker
-callback runtime/templates, artifact registry, OpenAPI contract, and n8n
-starter are scaffolds intended for extension. Configure real integrations and
-deploy secrets through a secret manager before production use. Desktop/mobile
-packaging scripts intentionally fail until their respective apps are added.
+The API gateway, CGN Command Deck, shared validation schemas, Supabase
+schema/seed, worker callback runtime/templates, artifact registry, OpenAPI
+contract, and n8n starter are scaffolds intended for extension. Configure real
+integrations and deploy secrets through a secret manager before production
+use. Desktop/mobile packaging scripts intentionally fail until their
+respective apps are added.
+
+## Upload and connect each service
+
+Follow [the Thai deployment and upload guide](docs/UPLOAD_GUIDE_TH.md) for
+GitHub, Supabase, n8n, Base44, Google Drive/Sheets, and worker deployment.

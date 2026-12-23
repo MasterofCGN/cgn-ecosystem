@@ -4,6 +4,7 @@ COPY package.json package-lock.json ./
 COPY packages ./packages
 COPY apps ./apps
 COPY workers ./workers
+COPY docs ./docs
 COPY tsconfig.json ./
 RUN npm ci
 RUN npm run build

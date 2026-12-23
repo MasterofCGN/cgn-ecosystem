@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from "fastify";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
@@ -45,6 +46,8 @@ function parseMetadataFilter(value: string | undefined): Record<string, unknown>
   return parsed as Record<string, unknown>;
 }
 
+const controlPanelRoot = new URL("../../control-panel/public/", import.meta.url);
+
 export function createApp(options: AppOptions): FastifyInstance {
   const app = Fastify({
     logger: { level: process.env.LOG_LEVEL ?? "info" }
@@ -63,6 +66,23 @@ export function createApp(options: AppOptions): FastifyInstance {
       }
     }
   );
+
+  app.get("/", async (_request, reply) => {
+    const html = await readFile(new URL("index.html", controlPanelRoot));
+    return reply.type("text/html; charset=utf-8").send(html);
+  });
+  app.get("/assets/control-panel.css", async (_request, reply) => {
+    const css = await readFile(new URL("control-panel.css", controlPanelRoot));
+    return reply.type("text/css; charset=utf-8").send(css);
+  });
+  app.get("/assets/control-panel.js", async (_request, reply) => {
+    const javascript = await readFile(new URL("control-panel.js", controlPanelRoot));
+    return reply.type("application/javascript; charset=utf-8").send(javascript);
+  });
+  app.get("/docs/UPLOAD_GUIDE_TH.md", async (_request, reply) => {
+    const guide = await readFile(new URL("../../../docs/UPLOAD_GUIDE_TH.md", import.meta.url));
+    return reply.type("text/markdown; charset=utf-8").send(guide);
+  });
 
   const requireBearerAuth = async (request: FastifyRequest, reply: FastifyReply): Promise<void> => {
     const authorization = request.headers.authorization;
@@ -98,6 +118,33 @@ export function createApp(options: AppOptions): FastifyInstance {
     }
     return { projects: data ?? [] };
   });
+
+  app.get<{ Querystring: { status?: string; limit?: string } }>(
+    "/api/v1/jobs",
+    { preHandler: requireBearerAuth },
+    async (request, reply) => {
+      const requestedLimit = Number(request.query.limit ?? 20);
+      if (!Number.isInteger(requestedLimit) || requestedLimit < 1 || requestedLimit > 100) {
+        return reply.code(400).send({ error: "limit must be an integer from 1 to 100" });
+      }
+      const allowedStatuses = ["queued", "running", "succeeded", "failed", "dead_letter"];
+      if (request.query.status && !allowedStatuses.includes(request.query.status)) {
+        return reply.code(400).send({ error: "Invalid job status filter" });
+      }
+      let query = options.supabase
+        .from("jobs")
+        .select("id,project_id,job_type,idempotency_key,status,result,error_message,retry_count,created_at,updated_at,projects(slug,name)")
+        .order("created_at", { ascending: false })
+        .limit(requestedLimit);
+      if (request.query.status) query = query.eq("status", request.query.status);
+      const { data, error } = await query;
+      if (error) {
+        request.log.error({ err: error }, "Could not list jobs");
+        return reply.code(500).send({ error: "Could not list jobs" });
+      }
+      return { jobs: data ?? [] };
+    }
+  );
 
   app.post("/api/v1/jobs", { preHandler: requireBearerAuth }, async (request, reply) => {
     const parsed = JobCreateSchema.safeParse(request.body);

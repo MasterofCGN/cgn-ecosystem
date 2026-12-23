@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { createApp } from "../src/app.js";
 import { signWebhookBody, verifyWebhookSignature } from "../src/security.js";
 
 describe("webhook signature verification", () => {
@@ -13,5 +15,36 @@ describe("webhook signature verification", () => {
     expect(verifyWebhookSignature(body, undefined, secret)).toBe(false);
     expect(verifyWebhookSignature(body, "not-a-signature", secret)).toBe(false);
     expect(verifyWebhookSignature(`${body} `, signWebhookBody(body, secret), secret)).toBe(false);
+  });
+});
+
+describe("control panel routes", () => {
+  const app = createApp({
+    supabase: {} as SupabaseClient,
+    webhookSecret: "webhook-secret",
+    n8nWebhookUrl: "http://localhost:5678/webhook/test",
+    n8nWebhookSecret: "n8n-secret"
+  });
+
+  it("serves the dashboard and its static assets", async () => {
+    const page = await app.inject({ method: "GET", url: "/" });
+    const stylesheet = await app.inject({ method: "GET", url: "/assets/control-panel.css" });
+    const script = await app.inject({ method: "GET", url: "/assets/control-panel.js" });
+
+    expect(page.statusCode).toBe(200);
+    expect(page.headers["content-type"]).toContain("text/html");
+    expect(page.body).toContain("COMMAND DECK");
+    expect(stylesheet.statusCode).toBe(200);
+    expect(stylesheet.headers["content-type"]).toContain("text/css");
+    expect(script.statusCode).toBe(200);
+    expect(script.headers["content-type"]).toContain("javascript");
+  });
+
+  it("serves the Thai deployment guide", async () => {
+    const response = await app.inject({ method: "GET", url: "/docs/UPLOAD_GUIDE_TH.md" });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain("Supabase");
+    expect(response.body).toContain("Google Drive");
   });
 });
