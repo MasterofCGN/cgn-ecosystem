@@ -33,14 +33,17 @@
           <button class="nav-item active" data-page="overview">
             <span class="nav-icon">⌂</span><span>ภาพรวมระบบ</span><kbd>01</kbd>
           </button>
+          <button class="nav-item" data-page="workflow">
+            <span class="nav-icon">⌘</span><span>Workflow & Skill Tree</span><kbd>02</kbd>
+          </button>
           <button class="nav-item" data-page="projects">
-            <span class="nav-icon">⌘</span><span>โปรเจกต์</span><kbd>02</kbd>
+            <span class="nav-icon">◈</span><span>โปรเจกต์</span><kbd>03</kbd>
           </button>
           <button class="nav-item" data-page="jobs">
-            <span class="nav-icon">⇄</span><span>งานประมวลผล</span><kbd>03</kbd>
+            <span class="nav-icon">⇄</span><span>งานประมวลผล</span><kbd>04</kbd>
           </button>
           <button class="nav-item" data-page="artifacts">
-            <span class="nav-icon">◈</span><span>Artifact Vault</span><kbd>04</kbd>
+            <span class="nav-icon">▣</span><span>Artifact Vault</span><kbd>05</kbd>
           </button>
         </nav>
 
@@ -105,7 +108,7 @@
                   <span class="section-kicker">MONITOR ARCHITECTURE</span>
                   <h2 id="cgn-monitor-title">CGN AI Pipeline</h2>
                 </div>
-                <span class="cgn-live-status"><i></i> LIVE <b>///</b> SSE / WS READY</span>
+                <span class="cgn-live-status"><i></i> API SNAPSHOT <b>///</b> RECENT JOBS</span>
               </div>
               <div class="cgn-monitor-grid">
                 <div class="cgn-pipeline" aria-label="Six AI pipeline stations">
@@ -119,16 +122,12 @@
                 </div>
                 <aside class="cgn-log-stream" aria-label="Live structured log stream">
                   <div class="cgn-log-header">
-                    <div><strong>LIVE LOG STREAM</strong><small>JSONL / J-104</small></div>
-                    <button type="button" id="cgn-log-pause" aria-label="Pause live log" aria-pressed="false">Ⅱ</button>
+                    <div><strong>RECENT JOB EVENTS</strong><small>SYNCED FROM API</small></div>
                   </div>
                   <div id="cgn-log-rows" class="cgn-log-rows">
-                    <article class="cgn-log-row error"><time>23:39:05</time><b>ERROR</b><div><strong>J-104</strong><span>Sheets quota exceeded</span></div></article>
-                    <article class="cgn-log-row waiting"><time>23:39:03</time><b>WARN</b><div><strong>J-104</strong><span>Retry backoff started</span></div></article>
-                    <article class="cgn-log-row ai"><time>23:39:01</time><b>AI</b><div><strong>J-104</strong><span>Intent: create report</span></div></article>
-                    <article class="cgn-log-row success"><time>23:38:58</time><b>SUCCESS</b><div><strong>J-103</strong><span>Payload archived to Vault</span></div></article>
+                    <div class="empty-state compact">เชื่อมต่อ API เพื่อดูเหตุการณ์ล่าสุด</div>
                   </div>
-                  <div class="cgn-log-filters"><span>INFO</span><span>AI</span><span>TOOL</span><span>WARN</span><span>ERROR</span><span>SUCCESS</span></div>
+                  <div class="cgn-log-filters"><span>JOB STATUS</span><span>LAST 4</span></div>
                 </aside>
               </div>
             </section>
@@ -179,12 +178,47 @@
                   <div><span class="section-kicker">EVENT STREAM</span><h2>กิจกรรมล่าสุด</h2></div>
                   <span class="stream-live"><i class="status-light good"></i> LIVE</span>
                 </div>
-                <div id="activity-stream" class="activity-stream">
-                  <div class="activity-item"><span class="activity-dot cyan-dot"></span><div><strong>CGN Command Deck พร้อมทำงาน</strong><small>รอการเชื่อมต่อ API</small></div><time>NOW</time></div>
-                  <div class="activity-item"><span class="activity-dot gold-dot"></span><div><strong>ออกแบบ workspace สำเร็จ</strong><small>เพิ่มแดชบอร์ดและคู่มือเชื่อมระบบ</small></div><time>READY</time></div>
-                  <div class="activity-item"><span class="activity-dot magenta-dot"></span><div><strong>Secrets boundary เปิดใช้งาน</strong><small>ไม่เก็บ service-role key ใน browser</small></div><time>SAFE</time></div>
-                </div>
+                <div id="activity-stream" class="activity-stream"><div class="empty-state compact">เชื่อมต่อ API เพื่อดูประวัติงาน</div></div>
                 <div class="activity-footer"><span>WORKER → API → ARTIFACT HUB</span><span class="flow-arrows">● ━━━ ◉ ━━━ ◈</span></div>
+              </section>
+            </div>
+
+            <div class="modal-backdrop" id="artifact-modal" hidden>
+              <section class="modal-card job-modal-card" role="dialog" aria-modal="true" aria-labelledby="artifact-modal-title">
+                <button class="modal-close" data-close-modal aria-label="ปิด">×</button>
+                <div class="eyebrow"><span class="eyebrow-line"></span> VERSIONED ASSET REGISTRY</div>
+                <h2 id="artifact-modal-title">ลงทะเบียน <span class="gradient-text">Artifact</span></h2>
+                <p>เก็บ URL, checksum SHA-256 และ metadata; ระบบกำหนด version ถัดไปให้อัตโนมัติ</p>
+                <form id="artifact-form">
+                  <label class="form-label" for="artifact-project">โปรเจกต์</label>
+                  <select class="form-input" id="artifact-project" required><option value="">เลือกโปรเจกต์</option></select>
+                  <label class="form-label" for="artifact-type">ประเภท Asset</label>
+                  <select class="form-input" id="artifact-type" required>
+                    <option value="character_sheet">Character sheet</option><option value="prompt">Prompt</option>
+                    <option value="palette">Palette</option><option value="script">Script</option>
+                    <option value="audio">Audio</option><option value="video">Video</option>
+                    <option value="image">Image</option><option value="manifest">Manifest</option>
+                  </select>
+                  <label class="form-label" for="artifact-register-key">Artifact key</label>
+                  <input class="form-input" id="artifact-register-key" required maxlength="500" placeholder="เช่น feline/baemoo/character-sheet" />
+                  <label class="form-label" for="artifact-storage-url">Storage URL</label>
+                  <input class="form-input" id="artifact-storage-url" type="url" required placeholder="https://..." />
+                  <label class="form-label" for="artifact-sha256">SHA-256 (64 ตัวอักษร hex)</label>
+                  <input class="form-input code-input" id="artifact-sha256" required minlength="64" maxlength="64" pattern="[a-fA-F0-9]{64}" />
+                  <label class="form-label" for="artifact-register-metadata">Metadata (JSON object)</label>
+                  <textarea class="form-input code-input" id="artifact-register-metadata" rows="3">{}</textarea>
+                  <div class="modal-actions"><span class="security-note">ไฟล์จริงต้องอัปโหลดไป Storage ก่อน</span><button class="primary-button" type="submit">บันทึก Version →</button></div>
+                  <div class="form-message" id="artifact-form-message" role="status"></div>
+                </form>
+              </section>
+            </div>
+
+            <div class="modal-backdrop" id="job-details-modal" hidden>
+              <section class="modal-card job-modal-card" role="dialog" aria-modal="true" aria-labelledby="job-details-title">
+                <button class="modal-close" data-close-modal aria-label="ปิด">×</button>
+                <div class="eyebrow"><span class="eyebrow-line"></span> JOB INSPECTOR</div>
+                <h2 id="job-details-title">รายละเอียด <span class="gradient-text">Job</span></h2>
+                <div id="job-details-content" class="job-details-content"></div>
               </section>
             </div>
 
@@ -198,6 +232,28 @@
               </div>
             </section>
             <footer class="page-footer"><span>CGN ECOSYSTEM <b>·</b> OPERATOR CONSOLE</span><span>SECURE BY DESIGN <i>✳</i></span></footer>
+          </section>
+
+          <section class="page-section" id="page-workflow">
+            <div class="page-title-row">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> CGN AUTOMATION ARCHITECTURE</div><h1>Workflow <span class="gradient-text">& Skill Tree</span></h1><p class="hero-subtitle">แผนผังการเชื่อมต่อระหว่าง CGN AI Center, Artifact Hub และ workflow modules</p></div>
+              <span class="data-caption"><i class="status-light good"></i> REPOSITORY MAP</span>
+            </div>
+            <figure class="workflow-architecture panel">
+              <img src="/assets/workflow-architecture.jpg" alt="แผนผัง Workflow และ Skill Tree ของ CGN AI Center, Artifact Hub และโมดูล automation" />
+              <figcaption>Architecture reference · CGN AI Center เป็นศูนย์กลางจัดคิวและเชื่อมต่อคลัง Artifact Hub กับโมดูลสร้างสื่อและ automation</figcaption>
+            </figure>
+            <div class="workflow-legend">
+              <span><i class="status-light good"></i> มีโค้ด/worker template ใน repository</span>
+              <span><i class="status-light loading"></i> วางแผนไว้ — ยังไม่มี implementation ใน repository</span>
+              <span class="data-caption">สถานะ Registry แสดงแยกจากสถานะ deploy/runtime</span>
+            </div>
+            <div class="workflow-module-grid" id="workflow-module-grid"></div>
+            <div class="workflow-note panel">
+              <strong>เส้นทางงาน</strong>
+              <span>Input → CGN AI Center → workflow worker → Artifact Hub → callback กลับเข้า Job Monitor</span>
+              <span>การแสดงว่าอยู่ใน repository ไม่ได้ยืนยันว่า deploy หรือเชื่อม provider ภายนอกแล้ว</span>
+            </div>
           </section>
 
           <section class="page-section" id="page-projects">
@@ -221,6 +277,7 @@
                 <button class="filter-tab" data-status="running">Running</button>
                 <button class="filter-tab" data-status="succeeded">สำเร็จ</button>
                 <button class="filter-tab" data-status="failed">ล้มเหลว</button>
+                <button class="filter-tab" data-status="dead_letter">Dead Letter</button>
               </div>
               <span class="data-caption" id="jobs-updated">รอเชื่อมต่อ</span>
             </div>
@@ -229,8 +286,8 @@
 
           <section class="page-section" id="page-artifacts">
             <div class="page-title-row">
-              <div><div class="eyebrow"><span class="eyebrow-line"></span> VERSIONED ASSET INDEX</div><h1>Artifact <span class="gradient-text">Vault</span></h1><p class="hero-subtitle">ค้นหาและลงทะเบียน asset พร้อม version, checksum และ metadata</p></div>
-              <button class="secondary-button" id="artifact-search-button">⌕ ค้นหา</button>
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> VERSIONED ASSET INDEX</div><h1>Artifact <span class="gradient-text">Vault</span></h1><p class="hero-subtitle">ค้นหาและลงทะเบียน asset พร้อม version, checksum และ metadata</p></div>
+            <button class="primary-button" id="artifact-register-button"><span>＋</span> ลงทะเบียน Asset</button>
             </div>
             <div class="artifact-toolbar panel">
               <label class="search-field"><span>⌕</span><input id="artifact-key" type="search" placeholder="ค้นหาด้วย artifact key เช่น feline/baemoo/sheet" /></label>

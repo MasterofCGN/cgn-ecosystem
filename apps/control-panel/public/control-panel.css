@@ -233,6 +233,22 @@ tbody tr:hover { background: rgba(37, 91, 117, .1); }
 .search-field input::placeholder { color: #627a8b; }
 .artifact-note { display: flex; align-items: center; gap: 9px; margin: 12px 2px; color: #7f98a9; font-size: 10px; }
 .note-icon { color: var(--gold); font-size: 17px; }
+.workflow-architecture { overflow: hidden; margin: 0 0 12px; }
+.workflow-architecture img { display: block; width: 100%; height: auto; }
+.workflow-architecture figcaption { padding: 11px 14px; border-top: 1px solid var(--stroke); color: var(--muted); font-size: 10px; line-height: 1.6; }
+.workflow-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 13px 2px; color: #9ab0be; font-size: 10px; }
+.workflow-legend > span { display: inline-flex; align-items: center; gap: 7px; }
+.workflow-module-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.workflow-module-card { min-width: 0; padding: 15px; }
+.workflow-card-head { display: flex; align-items: center; justify-content: space-between; }
+.workflow-module-card h3 { margin: 10px 0 4px; color: #d5e7ef; font-size: 14px; font-weight: 500; }
+.workflow-module-card > p { min-height: 30px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.workflow-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 13px 0; }
+.workflow-steps span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 7px; border: 1px solid var(--stroke); border-radius: 5px; color: #b7d5e2; background: rgba(15, 42, 59, .5); font-size: 9px; }
+.workflow-steps b { color: var(--cyan); font-family: "IBM Plex Mono", monospace; }
+.workflow-module-status { display: grid; gap: 5px; padding-top: 9px; border-top: 1px solid var(--stroke); color: #8299aa; font: 8px "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+.workflow-note { display: grid; gap: 6px; margin-top: 14px; padding: 15px; color: #a9bfce; font-size: 10px; line-height: 1.6; }
+.workflow-note strong { color: var(--cyan); font: 9px "IBM Plex Mono", monospace; letter-spacing: .08em; }
 .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
 .guide-card { position: relative; min-height: 180px; padding: 17px; border: 1px solid var(--stroke); border-radius: 8px; background: linear-gradient(142deg, rgba(13, 32, 49, .9), rgba(9, 22, 35, .9)); }
 .guide-number { position: absolute; top: 12px; right: 14px; color: #476174; font: 9px "IBM Plex Mono", monospace; }
@@ -265,6 +281,13 @@ select.form-input { appearance: auto; }
 .security-note { color: #718a99; font-size: 9px; line-height: 1.5; }
 .form-message { margin-top: 9px; color: var(--cyan); font-size: 10px; }
 .form-message.error { color: var(--red); }
+.job-details-content { margin-top: 14px; }
+.job-detail-list { display: grid; grid-template-columns: minmax(85px, .35fr) minmax(0, 1fr); gap: 7px 12px; margin: 0 0 17px; }
+.job-detail-list dt { color: #7f98a9; font-size: 10px; }
+.job-detail-list dd { min-width: 0; margin: 0; color: #c3d6e0; font: 10px "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+.job-details-content h3 { margin: 12px 0 5px; color: var(--cyan); font: 9px "IBM Plex Mono", monospace; text-transform: uppercase; }
+.job-details-content pre { max-height: 220px; overflow: auto; margin: 0; padding: 11px; border: 1px solid var(--stroke); border-radius: 5px; background: rgba(5, 16, 27, .8); color: #b7cedb; font: 9px/1.6 "IBM Plex Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.job-details-button { padding: 0; font: inherit; }
 .toast-region { position: fixed; right: 20px; bottom: 20px; z-index: 20; display: grid; gap: 8px; }
 .toast { max-width: 350px; padding: 11px 15px; border: 1px solid rgba(83, 216, 229, .3); border-radius: 7px; background: rgba(10, 28, 44, .96); color: #d4edf2; box-shadow: 0 8px 30px rgba(0, 0, 0, .3); font-size: 11px; animation: toast-in .2s ease-out; }
 .toast.error { border-color: rgba(255, 117, 139, .38); color: #ffc0ca; }
@@ -318,6 +341,7 @@ select.form-input { appearance: auto; }
   .metric-foot { font-size: 6px; }
   .overview-modules { grid-template-columns: 1fr; }
   .projects-grid, .guide-grid { grid-template-columns: 1fr; }
+  .workflow-module-grid { grid-template-columns: 1fr; }
   .artifact-toolbar { flex-direction: column; }
   .filter-row { align-items: flex-start; flex-direction: column; }
   .filter-tabs { gap: 2px; }

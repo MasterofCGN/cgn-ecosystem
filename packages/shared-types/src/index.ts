@@ -35,7 +35,10 @@ export const ArtifactSchema = z.object({
   key: z.string().min(1).max(500),
   version: z.number().int().positive().optional(),
   sha256: z.string().regex(/^[a-f0-9]{64}$/i),
-  storage_url: z.string().url(),
+  storage_url: z.string().url().refine(
+    (value) => /^https?:\/\//i.test(value),
+    "storage_url must use http or https"
+  ),
   metadata: z.record(z.unknown()).default({})
 });
 

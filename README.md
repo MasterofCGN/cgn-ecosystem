@@ -40,8 +40,11 @@ The API gateway, CGN Command Deck, shared validation schemas, Supabase
 schema/seed, worker callback runtime/templates, artifact registry, OpenAPI
 contract, and n8n starter are scaffolds intended for extension. Configure real
 integrations and deploy secrets through a secret manager before production
-use. Desktop/mobile packaging scripts intentionally fail until their
-respective apps are added.
+use. The web command deck includes the workflow/skill-tree architecture map,
+project and job monitoring, artifact search/registration, and job inspection.
+Modules without code in this repository are shown as planned; a repository
+entry does not imply a deployed or provider-connected service. Desktop/mobile
+packaging scripts intentionally fail until their respective apps are added.
 
 ## CGN Neon dashboard
 

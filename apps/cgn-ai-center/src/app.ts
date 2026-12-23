@@ -87,6 +87,10 @@ export function createApp(options: AppOptions): FastifyInstance {
     const logo = await readFile(new URL("cgn-logo.jpg", controlPanelRoot));
     return reply.type("image/jpeg").send(logo);
   });
+  app.get("/assets/workflow-architecture.jpg", async (_request, reply) => {
+    const image = await readFile(new URL("workflow-architecture.jpg", controlPanelRoot));
+    return reply.type("image/jpeg").send(image);
+  });
   app.get("/docs/UPLOAD_GUIDE_TH.md", async (_request, reply) => {
     const guide = await readFile(new URL("../../../docs/UPLOAD_GUIDE_TH.md", import.meta.url));
     return reply.type("text/markdown; charset=utf-8").send(guide);
