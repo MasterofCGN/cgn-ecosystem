@@ -43,6 +43,13 @@ integrations and deploy secrets through a secret manager before production
 use. Desktop/mobile packaging scripts intentionally fail until their
 respective apps are added.
 
+## CGN Neon dashboard
+
+The control panel uses the CGN Creative Group Nexus visual identity with a
+black neon-hologram theme and the supplied CGN logo. The overview combines
+system telemetry, the six AI pipeline stations (Input, AI, Cron, Sheets, LINE,
+Vault), structured live-log filters, and existing project/job/artifact data.
+
 ## Upload and connect each service
 
 Follow [the Thai deployment and upload guide](docs/UPLOAD_GUIDE_TH.md) for

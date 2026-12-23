@@ -79,6 +79,14 @@ export function createApp(options: AppOptions): FastifyInstance {
     const javascript = await readFile(new URL("control-panel.js", controlPanelRoot));
     return reply.type("application/javascript; charset=utf-8").send(javascript);
   });
+  app.get("/assets/cgn-neon.css", async (_request, reply) => {
+    const css = await readFile(new URL("cgn-neon.css", controlPanelRoot));
+    return reply.type("text/css; charset=utf-8").send(css);
+  });
+  app.get("/assets/cgn-logo.jpg", async (_request, reply) => {
+    const logo = await readFile(new URL("cgn-logo.jpg", controlPanelRoot));
+    return reply.type("image/jpeg").send(logo);
+  });
   app.get("/docs/UPLOAD_GUIDE_TH.md", async (_request, reply) => {
     const guide = await readFile(new URL("../../../docs/UPLOAD_GUIDE_TH.md", import.meta.url));
     return reply.type("text/markdown; charset=utf-8").send(guide);

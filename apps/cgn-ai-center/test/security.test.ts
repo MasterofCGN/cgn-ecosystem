@@ -29,13 +29,21 @@ describe("control panel routes", () => {
   it("serves the dashboard and its static assets", async () => {
     const page = await app.inject({ method: "GET", url: "/" });
     const stylesheet = await app.inject({ method: "GET", url: "/assets/control-panel.css" });
+    const neonStylesheet = await app.inject({ method: "GET", url: "/assets/cgn-neon.css" });
+    const logo = await app.inject({ method: "GET", url: "/assets/cgn-logo.jpg" });
     const script = await app.inject({ method: "GET", url: "/assets/control-panel.js" });
 
     expect(page.statusCode).toBe(200);
     expect(page.headers["content-type"]).toContain("text/html");
     expect(page.body).toContain("COMMAND DECK");
+    expect(page.body).toContain("CGN AI Pipeline");
+    expect(page.body).toContain("LIVE LOG STREAM");
     expect(stylesheet.statusCode).toBe(200);
     expect(stylesheet.headers["content-type"]).toContain("text/css");
+    expect(neonStylesheet.statusCode).toBe(200);
+    expect(neonStylesheet.headers["content-type"]).toContain("text/css");
+    expect(logo.statusCode).toBe(200);
+    expect(logo.headers["content-type"]).toContain("image/jpeg");
     expect(script.statusCode).toBe(200);
     expect(script.headers["content-type"]).toContain("javascript");
   });

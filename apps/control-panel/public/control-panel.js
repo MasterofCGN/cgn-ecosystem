@@ -377,6 +377,14 @@
       const close = event.target.closest("[data-close-modal]");
       if (close) closeModal(close.closest(".modal-backdrop"));
       if (event.target.classList.contains("modal-backdrop")) closeModal(event.target);
+      const pause = event.target.closest("#cgn-log-pause");
+      if (pause) {
+        const paused = pause.getAttribute("aria-pressed") === "true";
+        pause.setAttribute("aria-pressed", String(!paused));
+        pause.textContent = paused ? "Ⅱ" : "▶";
+        pause.setAttribute("aria-label", paused ? "Pause live log" : "Resume live log");
+        $("#cgn-log-rows").style.opacity = paused ? "1" : ".45";
+      }
     });
 
     $("#save-token-button").addEventListener("click", setTokenFromInput);
