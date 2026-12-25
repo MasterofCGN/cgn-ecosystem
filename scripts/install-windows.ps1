@@ -22,7 +22,8 @@ function Set-EnvValue([string]$Text, [string]$Key, [string]$Value) {
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
   throw "Docker CLI was not found. Install Docker Desktop first: https://www.docker.com/products/docker-desktop/"
 }
-try { docker info *> $null } catch {
+docker info *> $null
+if ($LASTEXITCODE -ne 0) {
   throw "Docker Desktop is installed but its engine is not running. Start Docker Desktop and run this script again."
 }
 
@@ -49,7 +50,7 @@ foreach ($key in $Generated.Keys) {
     $Text = Set-EnvValue $Text $key $Generated[$key]
   }
 }
-Set-Content -Path $EnvPath -Value $Text -Encoding UTF8
+[System.IO.File]::WriteAllText($EnvPath, $Text, (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Host ""
 Write-Host "Starting CGN Ecosystem services. First build may take several minutes..."
