@@ -1,8 +1,8 @@
 {
   "name": "cgn-ecosystem",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "CGN automation, AI media generation, affiliate publishing, and asset management platform",
+  "description": "CGN Ecosystem modular AI orchestration and automation platform",
   "workspaces": [
     "packages/*",
     "apps/*",
@@ -13,17 +13,18 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run",
     "dev:api": "npm run dev --workspace @cgn/cgn-ai-center",
-    "start:api": "npm run start --workspace @cgn/cgn-ai-center"
+    "start:api": "npm run start --workspace @cgn/cgn-ai-center",
+    "dev:artifact": "npm run dev --workspace @cgn/artifact-hub",
+    "start:artifact": "npm run start --workspace @cgn/artifact-hub"
   },
-  "engines": {
-    "node": ">=20"
-  },
+  "engines": { "node": ">=20" },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.20.8",
+    "@types/pg": "^8.11.11",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3",
     "vitest": "^3.0.7"
@@ -34,6 +35,7 @@
     "express": "^5.3.0",
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
+    "pg": "^8.13.1",
     "validate": "^5.2.0"
   }
 }
