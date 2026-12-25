@@ -50,7 +50,7 @@ foreach ($key in $Generated.Keys) {
     $Text = Set-EnvValue $Text $key $Generated[$key]
   }
 }
-[System.IO.File]::WriteAllText($EnvPath, $Text, (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText($EnvPath, $Text, ([System.Text.UTF8Encoding]::new($false)))
 
 Write-Host ""
 Write-Host "Starting CGN Ecosystem services. First build may take several minutes..."
