@@ -17,9 +17,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      # npm install reconciles workspace dependency declarations and refreshes
-      # the lockfile in the ephemeral CI checkout before validating the build.
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: npm run typecheck
       - run: npm test
+      - name: Validate Docker Compose configuration
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+      - name: Build deployable services
+        run: docker compose build
