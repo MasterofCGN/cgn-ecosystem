@@ -13,8 +13,8 @@ Modular monorepo for the CGN AI Center, Artifact Hub, job orchestration, workflo
    git checkout cgn/fullsystem-hardening
    ```
 
-3. Copy `.env.example` to `.env` and replace every `CHANGE_ME` value with strong secrets and your Supabase credentials.
-4. Start the services:
+3. On Windows, run `powershell -ExecutionPolicy Bypass -File .\\scripts\\install-windows.ps1` to create local secrets and start the stack. On Linux/macOS, copy `.env.example` to `.env`, replace every `CHANGE_ME` value, then run the commands below.
+4. Start the services (Linux/macOS):
 
    ```bash
    docker compose up -d --build
