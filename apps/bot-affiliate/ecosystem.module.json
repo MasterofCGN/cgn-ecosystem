@@ -1,0 +1,15 @@
+{
+  "id": "cgn.bot-affiliate",
+  "name": "CGN Bot Affiliate",
+  "version": "1.0.1",
+  "category": "automation",
+  "installable": true,
+  "entrypoints": {
+    "desktop": "desktop/src-tauri/tauri.conf.json",
+    "api": "backend/app/main.py",
+    "compose": "docker-compose.yml"
+  },
+  "capabilities": ["product_catalog", "campaign_management", "content_drafts", "approval_gate", "scheduled_jobs", "worker_queue", "windows_desktop"],
+  "requires_user_configuration": ["cloud_host", "affiliate_api_credentials", "social_oauth_credentials", "ai_provider_key"],
+  "external_publishing_enabled": false
+}
