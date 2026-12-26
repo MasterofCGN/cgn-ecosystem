@@ -1,4 +1,4 @@
-# CGN Ecosystem
+# CGNForce AI FinallyCore
 
 Modular monorepo for the CGN AI Center, Artifact Hub, job orchestration, workflow automation and worker adapters.
 
@@ -8,8 +8,8 @@ Modular monorepo for the CGN AI Center, Artifact Hub, job orchestration, workflo
 2. Clone the repository and switch to the development branch:
 
    ```bash
-   git clone https://github.com/MasterofCGN/cgn-ecosystem.git
-   cd cgn-ecosystem
+   git clone https://github.com/MasterofCGN/cgn-ecosystem.git "CGNForce AI FinallyCore"
+   cd "CGNForce AI FinallyCore"
    git checkout cgn/fullsystem-hardening
    ```
 

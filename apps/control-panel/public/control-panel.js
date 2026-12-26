@@ -34,7 +34,8 @@
     jobFilter: "",
     currentPage: "overview",
     health: null,
-    busy: false
+    busy: false,
+    liveRefreshing: false
   };
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -364,6 +365,20 @@
     }
   }
 
+  async function refreshLiveMonitor() {
+    if (state.liveRefreshing || !["overview", "jobs"].includes(state.currentPage)) return;
+    state.liveRefreshing = true;
+    try {
+      await loadHealth();
+      if (token()) await loadJobs();
+      $("#live-monitor-updated").textContent = `SYNC ${new Date().toLocaleTimeString("en-GB")}`;
+    } catch {
+      $("#live-monitor-updated").textContent = "SYNC RETRY";
+    } finally {
+      state.liveRefreshing = false;
+    }
+  }
+
   async function searchArtifacts() {
     const query = new URLSearchParams({ limit: "50" });
     const key = $("#artifact-key").value.trim();
@@ -593,5 +608,6 @@
   bindEvents();
   updateClock();
   window.setInterval(updateClock, 1000);
+  window.setInterval(refreshLiveMonitor, 5000);
   loadHealth().then(loadDashboard);
 })();
