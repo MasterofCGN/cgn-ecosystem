@@ -4,10 +4,13 @@ Standalone Windows desktop + cloud worker module for the CGN Ecosystem.
 
 - Module ID: `cgn.bot-affiliate`
 - Package version: `1.0.1`
-- Source archive: `source-package.tar.gz` (complete source package)
-- Runtime: Tauri 2 + React, FastAPI, PostgreSQL, Redis/RQ, APScheduler, Docker Compose
+- Runtime target: Tauri 2 + React, FastAPI, PostgreSQL, Redis/RQ, APScheduler, Docker Compose
 
-## Scope in this source release
+## Integration status
+
+This branch currently contains the Artifact Hub module manifest and integration handoff. The complete source package is being prepared for repository upload; **this directory is not yet an installable source checkout**.
+
+## Planned runtime scope
 
 - Account registration/login with JWT
 - Product and campaign catalog
@@ -15,26 +18,11 @@ Standalone Windows desktop + cloud worker module for the CGN Ecosystem.
 - Scheduled queue, worker and scheduler processes
 - Docker Compose with automatic database migrations
 - Windows PowerShell setup script
-- CI workflow for backend tests and Windows installer build
-
-## Local setup
-
-Extract the source archive, open PowerShell in its root, then run:
-
-```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\scripts\setup-windows.ps1
-```
-
-To also build the Windows MSI/NSIS installer:
-
-```powershell
-.\scripts\setup-windows.ps1 -BuildDesktop
-```
+- GitHub Actions backend checks and Windows installer build
 
 ## Activation boundary
 
-The package intentionally does not claim live Shopee/social publishing or real sales reporting. Those require approved provider access, official API/OAuth credentials, and provider-specific adapters. The publisher remains fail-closed until such an adapter is configured. Cloud deployment and 24/7 uptime are not included by a source push; Always Free compute has no uptime SLA.
+Live Shopee/affiliate discovery, deeplink generation, social publishing, AI-provider generation and real sales reporting require approved provider access, official API/OAuth credentials, and provider-specific adapters. The publisher must remain fail-closed until those adapters are configured. A source-code push does not deploy a cloud server or guarantee 24/7 uptime.
 
 ## Secrets
 
