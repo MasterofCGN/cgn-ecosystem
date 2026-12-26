@@ -66,14 +66,16 @@ foreach ($key in $Generated.Keys) {
 
 $portMatch = [regex]::Match($Text, "(?m)^CGN_AI_CENTER_PORT=([0-9]+)$")
 $aiPort = if ($portMatch.Success) { [int]$portMatch.Groups[1].Value } else { 3000 }
-if (-not (Test-LocalPortAvailable $aiPort)) {
+if ($aiPort -eq 3001 -or $aiPort -eq 5678 -or -not (Test-LocalPortAvailable $aiPort)) {
   $requestedPort = $aiPort
   $aiPort = 0
   for ($candidate = 3000; $candidate -le 3099; $candidate++) {
-    if (Test-LocalPortAvailable $candidate) { $aiPort = $candidate; break }
+    if ($candidate -eq 3001 -or -not (Test-LocalPortAvailable $candidate)) { continue }
+    $aiPort = $candidate
+    break
   }
-  if ($aiPort -eq 0) { throw "No available host port found for CGN AI Center (3000-3099)." }
-  Write-Warning "Port $requestedPort is already in use. CGN AI Center will use port $aiPort."
+  if ($aiPort -eq 0) { throw "No available host port found for CGN AI Center (3000-3099, excluding reserved ports)." }
+  Write-Warning "Port $requestedPort is unavailable. CGN AI Center will use port $aiPort."
 }
 $Text = Set-EnvValue $Text "CGN_AI_CENTER_PORT" ([string]$aiPort)
 
