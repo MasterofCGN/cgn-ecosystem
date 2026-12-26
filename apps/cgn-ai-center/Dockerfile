@@ -6,7 +6,7 @@ COPY apps ./apps
 COPY workers ./workers
 COPY docs ./docs
 COPY tsconfig.json ./
-RUN npm ci
+RUN npm install --no-audit --no-fund
 RUN npm run build
 
 FROM node:22-alpine

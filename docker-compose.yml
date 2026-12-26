@@ -1,12 +1,57 @@
 services:
+  artifact-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${ARTIFACT_DB_USER:-cgn}
+      POSTGRES_PASSWORD: ${ARTIFACT_DB_PASSWORD:?Set ARTIFACT_DB_PASSWORD in .env}
+      POSTGRES_DB: ${ARTIFACT_DB_NAME:-cgn_artifacts}
+    volumes:
+      - artifact_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${ARTIFACT_DB_USER:-cgn} -d ${ARTIFACT_DB_NAME:-cgn_artifacts}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  artifact-hub:
+    build:
+      context: .
+      dockerfile: apps/artifact-hub/Dockerfile
+    environment:
+      NODE_ENV: production
+      ARTIFACT_PORT: 3001
+      CGN_COMMAND_DECK_URL: ${CGN_COMMAND_DECK_URL:-http://localhost:3000/}
+      DATABASE_URL: postgres://${ARTIFACT_DB_USER:-cgn}:${ARTIFACT_DB_PASSWORD}@artifact-db:5432/${ARTIFACT_DB_NAME:-cgn_artifacts}
+      JWT_SECRET: ${ARTIFACT_JWT_SECRET:?Set ARTIFACT_JWT_SECRET in .env}
+      ADMIN_EMAIL: ${ARTIFACT_ADMIN_EMAIL:?Set ARTIFACT_ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ARTIFACT_ADMIN_PASSWORD:?Set ARTIFACT_ADMIN_PASSWORD in .env}
+      N8N_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET:?Set N8N_WEBHOOK_SECRET in .env}
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/cgn-artifact
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+    ports:
+      - "3001:3001"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    depends_on:
+      artifact-db:
+        condition: service_healthy
+    restart: unless-stopped
+
   cgn-ai-center:
     build:
       context: .
       dockerfile: apps/cgn-ai-center/Dockerfile
     env_file:
       - .env
+    environment:
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/cgn-job
     ports:
-      - "3000:3000"
+      - "${CGN_AI_CENTER_PORT:-3000}:3000"
     depends_on:
       - n8n
     restart: unless-stopped
@@ -23,9 +68,11 @@ services:
       N8N_BASIC_AUTH_ACTIVE: "true"
       N8N_BASIC_AUTH_USER: ${N8N_BASIC_AUTH_USER:?Set N8N_BASIC_AUTH_USER in .env}
       N8N_BASIC_AUTH_PASSWORD: ${N8N_BASIC_AUTH_PASSWORD:?Set N8N_BASIC_AUTH_PASSWORD in .env}
+      N8N_RUNNERS_ENABLED: "true"
     volumes:
       - n8n_data:/home/node/.n8n
     restart: unless-stopped
 
 volumes:
+  artifact_db_data:
   n8n_data:
