@@ -19,6 +19,19 @@ function Set-EnvValue([string]$Text, [string]$Key, [string]$Value) {
   return $Text.TrimEnd() + "`r`n" + $line + "`r`n"
 }
 
+function Test-LocalPortAvailable([int]$Port) {
+  $listener = $null
+  try {
+    $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Any, $Port)
+    $listener.Start()
+    return $true
+  } catch {
+    return $false
+  } finally {
+    if ($listener) { $listener.Stop() }
+  }
+}
+
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
   throw "Docker CLI was not found. Install Docker Desktop first: https://www.docker.com/products/docker-desktop/"
 }
@@ -50,6 +63,20 @@ foreach ($key in $Generated.Keys) {
     $Text = Set-EnvValue $Text $key $Generated[$key]
   }
 }
+
+$portMatch = [regex]::Match($Text, "(?m)^CGN_AI_CENTER_PORT=(d+)$")
+$aiPort = if ($portMatch.Success) { [int]$portMatch.Groups[1].Value } else { 3000 }
+if (-not (Test-LocalPortAvailable $aiPort)) {
+  $requestedPort = $aiPort
+  $aiPort = 0
+  for ($candidate = 3000; $candidate -le 3099; $candidate++) {
+    if (Test-LocalPortAvailable $candidate) { $aiPort = $candidate; break }
+  }
+  if ($aiPort -eq 0) { throw "No available host port found for CGN AI Center (3000-3099)." }
+  Write-Warning "Port $requestedPort is already in use. CGN AI Center will use port $aiPort."
+}
+$Text = Set-EnvValue $Text "CGN_AI_CENTER_PORT" ([string]$aiPort)
+
 [System.IO.File]::WriteAllText($EnvPath, $Text, ([System.Text.UTF8Encoding]::new($false)))
 
 Write-Host ""
@@ -64,7 +91,7 @@ $AdminPassword = (($FinalEnv | Where-Object { $_ -match '^ARTIFACT_ADMIN_PASSWOR
 Write-Host ""
 Write-Host "CGN Ecosystem containers have been started."
 Write-Host "Artifact Hub:  http://localhost:3001"
-Write-Host "AI Center:     http://localhost:3000"
+Write-Host "AI Center:     http://localhost:$aiPort"
 Write-Host "n8n:           http://localhost:5678"
 Write-Host "Artifact Hub owner email: $AdminEmail"
 Write-Host "Artifact Hub initial password: $AdminPassword"
