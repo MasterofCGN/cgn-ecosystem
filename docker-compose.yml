@@ -50,7 +50,7 @@ services:
     environment:
       N8N_WEBHOOK_URL: http://n8n:5678/webhook/cgn-job
     ports:
-      - "3000:3000"
+      - "${CGN_AI_CENTER_PORT:-3000}:3000"
     depends_on:
       - n8n
     restart: unless-stopped
