@@ -64,7 +64,7 @@ foreach ($key in $Generated.Keys) {
   }
 }
 
-$portMatch = [regex]::Match($Text, "(?m)^CGN_AI_CENTER_PORT=(d+)$")
+$portMatch = [regex]::Match($Text, "(?m)^CGN_AI_CENTER_PORT=([0-9]+)$")
 $aiPort = if ($portMatch.Success) { [int]$portMatch.Groups[1].Value } else { 3000 }
 if (-not (Test-LocalPortAvailable $aiPort)) {
   $requestedPort = $aiPort
